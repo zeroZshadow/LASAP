@@ -747,7 +747,6 @@ D7-blue-pegs-chest:
   condition-basic: hit-crystal-switch
 D7-3f-horseheads:
   type: item
-  condition-basic: bracelet
 D7-grim-creeper:
   type: item
   condition-basic: kill-battle-bat
@@ -958,7 +957,7 @@ moblin-cave:
   condition-basic: kill-moblin-shield & kill-moblin-spear & kill-king-moblin & full-moon-cello
 rooster-statue:
   type: item
-  condition-basic: bracelet:2 & song-soul & ocarina
+  condition-basic: song-soul & ocarina
 mabe:
   type: region
   connections:
@@ -1026,7 +1025,7 @@ woods:
     goponga-central: feather | rooster
     graveyard-west: bracelet
     tracy-yard: bracelet
-    graveyard-east: feather | rooster
+    graveyard-east: feather | rooster | hookshot
   one-way:
     goponga-central: hookshot
 woods-west:
@@ -1340,7 +1339,7 @@ animal-village-enter-right:
 face-shrine-enter-left:
   type: region
   connections:
-    face-shrine-enter-right: hookshot | rooster
+    face-shrine-enter-right: (hookshot | rooster) & cross-water
 face-shrine-enter-right:
   type: region
 kanalet-castle.a:
@@ -2679,7 +2678,7 @@ Field_14D:
   condition-basic: tail-key
 kill-nightmare:
   type: enemy
-  condition-basic: egg & (magnifying-lens | free-book) & kill-nightmare-zol & kill-nightmare-agahnim & kill-nightmare-moldorm & kill-nightmare-ganon & kill-nightmare-lanmola & kill-dethl
+  condition-basic: egg & library & (magnifying-lens | free-book) & kill-nightmare-zol & kill-nightmare-agahnim & kill-nightmare-moldorm & kill-nightmare-ganon & kill-nightmare-lanmola & kill-dethl
 kill-urchin:
   type: enemy
   condition-basic: sword | powders | shoot-arrows | bombs | rod | boomerang
