@@ -1,0 +1,42 @@
+# A save that left the house without Tarin's check (ShieldGet unset): Marin's talk on the plaza (Field_10C) checks
+# ShieldGet first and plays her house talk, without her Ocarina gift. Back in the house Tarin stands at the door and
+# gives his check, and then Marin gives hers. Run after sync_tarin_exit on players_startgear's seed (Free Gifts on).
+# `warp` sets ShieldGet (DBG warp's reload), so the flag is cleared after it and Link walks into the house.
+send DBG grant Ocarina 1 -1 0
+expect OK.grant 5
+warp Field 41.25 10.5 116.25
+send DBG setflag ShieldGet 0
+expect FLAG.ShieldGet.0 5
+face left
+interact
+tapuntil 2 free when msg:KeyWaiting 30
+send DBG flag MarinsongGet
+expect FLAG.MarinsongGet.0 5
+logcount Ocarina\swith\sMarin 0 server
+# The house: Tarin at the door (layout 1) gives his check again.
+warp Field 38.25 10.5 128.25
+send DBG setflag ShieldGet 0
+expect FLAG.ShieldGet.0 5
+hold 0 0 32767 until level=MarinTarinHouse 10
+until free 20
+send DBG actor 6D0035005CEDEAC0
+expect OK.actor.6D0035005CEDEAC0.1 5
+goto 9.4 0 6.0
+face right
+interact
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 30
+dismiss 20
+send DBG flag ShieldGet
+expect FLAG.ShieldGet.1 5
+free 10
+# Marin now gives her gift: her song, its choice, then the item-get.
+warp Field 41.25 10.5 116.25
+face left
+interact
+tapuntil 2 msg:Selecting when msg:KeyWaiting 120
+choose 0
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 120
+logged Ocarina\swith\sMarin 15 server
+dismiss 20
+send DBG flag MarinsongGet
+expect FLAG.MarinsongGet.1 5

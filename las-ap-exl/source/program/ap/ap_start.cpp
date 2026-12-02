@@ -72,6 +72,13 @@ namespace {
         if (LevelSystem::GetCurrentLevel() != kStartLevel) SetStartFlags();
     }
 
+    // Before the start flags, until Marin's talk at the wake-up has ended and Link is free: the talk's flow sets
+    // flags after OpTalked (the Moblin cave's doors open), which would undo a Full Moon Cello's.
+    bool OpeningRuns() {
+        return !g_StartFlags.empty() && !EventFlags::CheckFlag(AP::START_MARKER) &&
+               (!EventFlags::CheckFlag(kOpeningTalked) || !PlayerFree());
+    }
+
     // Before the level loads: its actors are made and check their flags while it loads, before Link stands there, so an
     // owl made with its watched flag unset would fly in (the beach's, beside the banana house's door).
     void StartJump(std::string_view from, std::string_view level) {

@@ -21,6 +21,12 @@ class PlayerStartEventFixes:
         for e in timeout_events:
             event_tools.findEvent(flowchart, e).data.params.data['timeOut'] = 0.0
 
+        # The wake-up talk's end (after OpTalked, Event133) opens the Moblin cave's battle doors (Event201, Event277)
+        # only while Bow-Wow is not taken (BowWowEvent): a Full Moon Cello among the starting items closed them.
+        doors = event_tools.createSwitchEvent(flowchart, 'EventFlags', 'CheckFlag', {'symbol': 'BowWowEvent'},
+                                              {0: 'Event201', 1: 'Event460'})
+        event_tools.insertEventAfter(flowchart, 'Event133', doors)
+
 
 START_FLAGS = (
     'FirstClear',

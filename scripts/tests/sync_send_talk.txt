@@ -1,0 +1,26 @@
+# The same slot's other player collects Tarin's check during this one's talk with Tarin: the item waits for the talk's
+# end, and Tarin's item-get named it, so it shows no item-get of its own. Run after newgame_file2 on
+# players_startgear's seed.
+expect HELLO 30
+free 10
+check recv=0\s
+goto 9.4 0 6.0
+face right
+interact
+until msg:KeyWaiting 10
+srv /send_location Link Mabe Village - Tarin
+logged Mabe\sVillage\s-\sTarin 15 server
+wait 3
+check recv=0\s
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 30
+dismiss 20
+await 15 recv=1\s
+wait 2
+free 5
+send DBG flag ShieldGet
+expect FLAG.ShieldGet.1 5
+goto 7.5 0 10.0
+hold 0 0 -32767 until level=Field 10
+until free 20
+poll FLAG.FirstClear.1 5 DBG flag FirstClear
+check recv=1\s

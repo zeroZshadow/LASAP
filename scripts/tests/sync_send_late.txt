@@ -1,0 +1,5 @@
+# The same slot's other player collects Tarin's check after this one did (sync_tarin_exit): nothing more comes.
+srv /send_location Link Mabe Village - Tarin
+wait 5
+check recv=1\s
+free 5

@@ -512,7 +512,7 @@
  "region_common/datasheets/Npc.gsheet": {
   "source": "region_common/datasheets/Npc.gsheet",
   "source_sha256": "39dc9855aa050bc6f0fb4acd6dea7ea09dfe143e2fe26762ee46d9cd1895741e",
-  "sha256": "2b4fb96b23e46f0c4125d3b7b8c3adb935a6bbdb5cf01512a69f28d6916b0885"
+  "sha256": "2a5a1b2f48b02c0c9d319f306b3a8fc0a9cf932c0ae03711958c09220de8f4e0"
  },
  "region_common/datasheets/NpcPhysicsTraits.gsheet": {
   "source": "region_common/datasheets/NpcPhysicsTraits.gsheet",
@@ -532,7 +532,7 @@
  "region_common/event/APDrop.bfevfl": {
   "source": null,
   "source_sha256": null,
-  "sha256": "2d15ab621045cfc6393356d986d8de8fd372acc2019816e5b43e6537d1edb254"
+  "sha256": "cce48b0adfeb5a673f59bb4f350da88ad063c412cc45d7f796f046704cb00efa"
  },
  "region_common/event/Book.bfevfl": {
   "source": "region_common/event/Book.bfevfl",
@@ -542,82 +542,82 @@
  "region_common/event/ChefBear.bfevfl": {
   "source": "region_common/event/ChefBear.bfevfl",
   "source_sha256": "147df84b30888f2fc97c95970c501c5cd9d104e26e6790ccc78a1aaba7f3c59b",
-  "sha256": "48e725002a878b3267414bfe753af70e910c243d234013f2f0342bb47c3a57ac"
+  "sha256": "a57763b21daa2de425121a78a51dbc926bbd315b245dd025dbd750397d846da1"
  },
  "region_common/event/Christine.bfevfl": {
   "source": "region_common/event/Christine.bfevfl",
   "source_sha256": "0874231a0f33d7239345c119ded2514f84139dc184f219e7968feced00c412bb",
-  "sha256": "35cc6154a5b55443010fbc34e7c80ad9486e3e78c9af7162d8e256d76e152b0e"
+  "sha256": "1e115fa2ebc775dbfbe8659434377cbc6de4a3a3fbf8e04b2f5749c7715499a6"
  },
  "region_common/event/Common.bfevfl": {
   "source": "region_common/event/Common.bfevfl",
   "source_sha256": "9661205f1d397647dd0f76c0f52aafc9089ccfb324efe463305b6c55a0f50d79",
-  "sha256": "f0db04340108bfd690d64ac8fdb5d054b13e8094c6bb424601c2227bda4e0ec3"
+  "sha256": "11fb6eaf2e43d99bb7dfee87e7fb462a4eed18a4ba25a92627f37ebc5f2e7242"
  },
  "region_common/event/Danpei.bfevfl": {
   "source": "region_common/event/Danpei.bfevfl",
   "source_sha256": "731b68736d99255207601c76cfad12c26be9df1205ed17066065fb3d514fcc7e",
-  "sha256": "34a15909626ec55d97ff7abc1da3d46f40f699fdb04e39501b7b56bb925e2f3c"
+  "sha256": "ff12f7dd48720b97a4d50611378f57713a497d906465405be5b9a2e36cd5d3a9"
  },
  "region_common/event/DrWrite.bfevfl": {
   "source": "region_common/event/DrWrite.bfevfl",
   "source_sha256": "88ed821e5a9efbb0bbd13a66330d360c10422c664e2a63b8dc1a0884c6c866ff",
-  "sha256": "627ad0d1ecad76f067a896e68c1267e0ccbd6dc4a5fb94db5c240dcd3fc8d41a"
+  "sha256": "779ae37907763b1b41e8e571e447df00881b20b9d949e09a0f14a834d14eae9b"
  },
  "region_common/event/DungeonOwlStatue.bfevfl": {
   "source": "region_common/event/DungeonOwlStatue.bfevfl",
   "source_sha256": "c1a2220f6bbeb93c8e48f6ab79f5a295c2ce1444831716ad650c01c67ed27d64",
-  "sha256": "634b0a6222be1b8afd2cfa1a910bfc3186c126076fe9431e028824bef9baccbb"
+  "sha256": "823ef23a3e8324c17aeab82c67f39455264bc5d1052a704f1f1adaa661b16f16"
  },
  "region_common/event/FairyQueen.bfevfl": {
   "source": "region_common/event/FairyQueen.bfevfl",
   "source_sha256": "d2bd074b3b18f1f726e74baef5eaa62e30bc9142d81fd254c16a6813146ca7e0",
-  "sha256": "6a61f80427c82a65929ef2468b2e1af5940cce3ef59c56ebe8352481d44d0d04"
+  "sha256": "e093e103e2a840af2866e8103e97d05d497c0e2d52ccfeda4eba0f882dbe3fcc"
  },
  "region_common/event/FieldOwlStatue.bfevfl": {
   "source": "region_common/event/FieldOwlStatue.bfevfl",
   "source_sha256": "b33e7c9a69c4fb4b97b1da724518c59a6cac36dcc5edc172aa8fdc7f5f53233f",
-  "sha256": "6bbafae0dd61990b08e13575d5df1c474bace87d5e1ffb4e1c432da766eb2a2f"
+  "sha256": "452846117f753ceaef21a5d1f294b58b8d3bed835b3d470df3631bcba238ac04"
  },
  "region_common/event/Fisherman.bfevfl": {
   "source": "region_common/event/Fisherman.bfevfl",
   "source_sha256": "cd1c263c8220d3f7e573d684c1d57c99903b136cb24048259bad4475fbc93fd9",
-  "sha256": "9179f58810dcb4d2f698c82176f086fea84dc6daeb0dbaf5b670fb462d9383c3"
+  "sha256": "97651b7089fa0ee61b52f06ad2fae919f85a8c6fef022602a8692ae0c1e5d208"
  },
  "region_common/event/GameShopOwner.bfevfl": {
   "source": "region_common/event/GameShopOwner.bfevfl",
   "source_sha256": "1e602a3d2c809ec12429f5a36caad363d2486a36fcdbc9f59e822a525c941916",
-  "sha256": "7b0ddffdb072df9306cf1db9634c33923534a0f5cf8e4f62d4143c37950c7666"
+  "sha256": "240c306502360be3e8e78ba9117e4ccaf2861778bbf315774ce90c5942349087"
  },
  "region_common/event/Ghost.bfevfl": {
   "source": "region_common/event/Ghost.bfevfl",
   "source_sha256": "d9267163bce517f1bd9062f5b0f394760268b42fc431f9c069290f029c9ccd1f",
-  "sha256": "3d7a930ec7671dd6ee814c32d82e207b47669f8c9aaebee5666829cc1f016b8e"
+  "sha256": "9fa64282cf554ce07c56c7937071f851fec62308bbde409c919723aec8e5e769"
  },
  "region_common/event/Goriya.bfevfl": {
   "source": "region_common/event/Goriya.bfevfl",
   "source_sha256": "ecf2bb72de7359c072b779ce8acc36ece70efd12908a244560ffeaefd494d7c4",
-  "sha256": "f34aa0314268d935b67be11f9e4bd4b1eb648ea89b2ab5fcbe195461e7a14a18"
+  "sha256": "14a75b5d0ff747323ceed07ae7c83683ff4ec89578283b53371495ea439a6f38"
  },
  "region_common/event/GrandmaUlrira.bfevfl": {
   "source": "region_common/event/GrandmaUlrira.bfevfl",
   "source_sha256": "e5ab771a9e8744e31cda1212c901bc134fb668c841c22d0a7a00bc4438f8e78b",
-  "sha256": "55fd7db1d5e3408d63b1beafd6268d2b186320de74955c3947a4b6fa22b0e438"
+  "sha256": "630bb212b59200671e7a02dbabd7e05af7eb4d9ad4a054d6ebc9142be95de3d8"
  },
  "region_common/event/Item.bfevfl": {
   "source": "region_common/event/Item.bfevfl",
   "source_sha256": "2ecfa2d151d053e1e4194bbe47c946fa6124555baa0d2cd900447d4cfb9bccd0",
-  "sha256": "6b6ddb65cde2696297caad768de1b1549ccea8be5e078b9391675a6d89af7055"
+  "sha256": "06f3f82b9d039d915d7fd1ce2509efa8140a8fa99800ce379aa76edb72568141"
  },
  "region_common/event/Kiki.bfevfl": {
   "source": "region_common/event/Kiki.bfevfl",
   "source_sha256": "09dc6f793f1efd2337d836689d3eff94a6abed88da784100a63809cfb7fc8912",
-  "sha256": "b16a28995a41a4ed73e27c4bd9bb15e45868e7f1c0967ece7cecf2779e5718c0"
+  "sha256": "248364467de0b77b516ff39856159c10c23e6b633cd2cfcd1dd29c33da266d2f"
  },
  "region_common/event/MadBatter.bfevfl": {
   "source": "region_common/event/MadBatter.bfevfl",
   "source_sha256": "3f22fc5d3a2d40cec44f736203ce0c50b5d28e8e90bc14da7f3255f374009f5e",
-  "sha256": "fadab1e1eec6e5c8adf372522842ed380e3706e3c6d501ec1e6965f36f4783bd"
+  "sha256": "1b5f8821152adedcc774c47af2ac2d9b2f4299f07e6e27678c797973e163c92d"
  },
  "region_common/event/MadamMeowMeow.bfevfl": {
   "source": "region_common/event/MadamMeowMeow.bfevfl",
@@ -627,117 +627,117 @@
  "region_common/event/Mamu.bfevfl": {
   "source": "region_common/event/Mamu.bfevfl",
   "source_sha256": "4044f96cfde18ad2b2597aa28b63bc1b0499c97b9f4fa1c63dfc1a6f2628ae9e",
-  "sha256": "500e0b1bce300993e48b28095155d1c4520a6e37bc864c5d5d6bfc550d4bea05"
+  "sha256": "5db242293fbc9d52785f1982b3cc348a28a971c460d94065bae24bbd47730319"
  },
  "region_common/event/ManboTamegoro.bfevfl": {
   "source": "region_common/event/ManboTamegoro.bfevfl",
   "source_sha256": "d1488a83464843a16d17e93bf3877951bfbbc4b6dd76584a3860177442bf6b4f",
-  "sha256": "27aae1f72716acc2f84ba519bbe7c6908d0db2911d6b47c810bd284a8c73527c"
+  "sha256": "d1a0e13dd3d3c9dece68eea7d32ae14e9b5a5a7ec64786112e4fa3e68c4a841e"
  },
  "region_common/event/Marin.bfevfl": {
   "source": "region_common/event/Marin.bfevfl",
   "source_sha256": "fb78f1c1bb2a1aae33de5adfef86d20687fb6037301d3fed5b73debf5319429e",
-  "sha256": "29d40dd9c6868b753e334e8a02bff9e2ce6d977e0e42d8ec9c3ed8cf0319701d"
+  "sha256": "df1a4609f7201759d8ad1c51f880366db3ad7cf259dc7ce7a25b53f3a5d1c622"
  },
  "region_common/event/MarthaStatue.bfevfl": {
   "source": "region_common/event/MarthaStatue.bfevfl",
   "source_sha256": "064998dc6b456d508aed6834b245821328fba92ac4eff8cfdac7c73a7e260469",
-  "sha256": "adccf1f32352eff2514c990938d49b98cf15b2f6034f23690cd0a4917904eee3"
+  "sha256": "0a3f0856b96588644b05f70f59ba232f09aa97b06e7d10fdb4ece5973640546d"
  },
  "region_common/event/MarthasBayFisherman.bfevfl": {
   "source": "region_common/event/MarthasBayFisherman.bfevfl",
   "source_sha256": "752ac52e52447b3265e0a1756013b75f2d69ccc046f1d65aeb3f2aff596fda5e",
-  "sha256": "9af78a74a6a8b66db8cfb2cd4374671fa9e63dd9111baa3b00061263f2c58e54"
+  "sha256": "0f41e84522d16bc3b3ebb6ef7d6aa3c39dbbab8c1b8b12b526a23a77bca60d09"
  },
  "region_common/event/MermaidMartha.bfevfl": {
   "source": "region_common/event/MermaidMartha.bfevfl",
   "source_sha256": "c46bef4be93d1a437f25b1da1afc25a1621fe0e33ed5a2617e9c31f9884baf8c",
-  "sha256": "3fa32ab495c79230b3efcb9ffeca35bc27dbafaed0819795b0d847b601145abd"
+  "sha256": "b8edbb2b25e10af4d258f8cd5a86e3df467373a73d45e905635b1e25bce432fa"
  },
  "region_common/event/Papahl.bfevfl": {
   "source": "region_common/event/Papahl.bfevfl",
   "source_sha256": "dab43bc8b799cd7d7a51bcd6de7d578d863506bdb67f7ef384e7375312b8b695",
-  "sha256": "86c2e016b16d9892c07ae70333bdef147a224ab75a9e3f283d11b9007c05fc02"
+  "sha256": "0908b8c6acc3094b76133cabf401843dd4b79c984240ad93b768ac2e4dfcd0d2"
  },
  "region_common/event/PlayerStart.bfevfl": {
   "source": "region_common/event/PlayerStart.bfevfl",
   "source_sha256": "39a69abcd372498b016d50315a41e857fec48ed1736359651b573c699d5d70af",
-  "sha256": "a330ac4720481de44bafbde03a1b9e666fd06ce7ec2d24fe9779a1c81012afe7"
+  "sha256": "7acb87d91afacebdf8c7b986ded853877c034f36ec84b51821c16c70d428c83d"
  },
  "region_common/event/PrizeCommon.bfevfl": {
   "source": "region_common/event/PrizeCommon.bfevfl",
   "source_sha256": "3f39d78ecd5aa9d9d5054782c34dd8eee38d17e26aa83ad5da9b4eb58bb5c2d7",
-  "sha256": "b75aa4062a2559fb4bd1f2da994c0897b67285cf0d2efa6b767fb71261104961"
+  "sha256": "c28a68bdab5f340889fee731cd852fdc26651322b20694e0d004adcdec3474b0"
  },
  "region_common/event/QuadrupletsMother.bfevfl": {
   "source": "region_common/event/QuadrupletsMother.bfevfl",
   "source_sha256": "344ef2f021f6d6ae10f1816afdbd6aaf0dc63423a32f9ebf87c792f0716e313a",
-  "sha256": "f04198bd273c20656780c6e2ae0b40f4887c26a5fddbf485348df4d5990f497a"
+  "sha256": "79bb4508beb81496ae8059c6343ddeb2adac3dd768389af74cd6c1c29a3b7e0e"
  },
  "region_common/event/RaftShopMan.bfevfl": {
   "source": "region_common/event/RaftShopMan.bfevfl",
   "source_sha256": "132ce0739aee939e42f32cb0191061b46da1d2ede0eb18a8304db14561e93ffb",
-  "sha256": "0f45f8bc805ea2a05091720a1501fa574859e2379323c44221c29e4c010cad12"
+  "sha256": "765b398f467acf0eee39a13ec8ca0cc6ebdfb7f9d02637da77752cd1c2937e98"
  },
  "region_common/event/RibbonBowWow.bfevfl": {
   "source": "region_common/event/RibbonBowWow.bfevfl",
   "source_sha256": "d99b05c7b77632c859e09547bb18725739b60d0a9e95cf049b0ee6051ef0368b",
-  "sha256": "faf5271047a222b44ac521f171ea9c1d4179af553dee7a0e82de925538325ab6"
+  "sha256": "738b14f1864a3655d271a391f4b1bbd4ac7c609ec0c73f9006a54cbd7fc2d854"
  },
  "region_common/event/RoosterBones.bfevfl": {
   "source": "region_common/event/RoosterBones.bfevfl",
   "source_sha256": "2b766ba9c2720e94991e460006d74dba0500c743e004000e26f07dd78797bab7",
-  "sha256": "3cb2fb67ee8ffc9d9192af26b21ed5b14c95d047abb8b6c5cc71848a5c77fcf4"
+  "sha256": "b633f801d236946ec67a4259528a83e80bc352a0829d5e31c2c69ba6920febab"
  },
  "region_common/event/Sale.bfevfl": {
   "source": "region_common/event/Sale.bfevfl",
   "source_sha256": "0ffbb5fc876644019abfc791e8b6db186ee131816ed92f9a7fb3a6503f4cce3e",
-  "sha256": "6ef4bb2fd81302cebefa9932763730aa88357fd20b5ed29b9b104d256fe07b5c"
+  "sha256": "1a174ff5423627a8e8c13b2ef3fa188d7b9a62e05314516ba799136b7614bfd6"
  },
  "region_common/event/SecretZora.bfevfl": {
   "source": "region_common/event/SecretZora.bfevfl",
   "source_sha256": "5cafeb26032386e41226077e61c89576268ff4401bb8ef60edc890e4e310fddc",
-  "sha256": "c8bb11fe981d0bf2262728168130e1fe305bbe5cad06e768612d8f793f3c619e"
+  "sha256": "89de59c4c94a545fae7127cb2c75316b3782e1383863dd6f480696ef08b933b1"
  },
  "region_common/event/ShellMansionMaster.bfevfl": {
   "source": "region_common/event/ShellMansionMaster.bfevfl",
   "source_sha256": "1f60e4169bf51f374a3ce60d2046d94599e8a5a8b4704866cd0adcf2e7892566",
-  "sha256": "41739d930e57be209183cfb3c238927e863b166f4b05cbcdd3c73b22ab7cb65a"
+  "sha256": "8ba8863d119be63280a2db4c8e888383f7b773405c1d0360b1a0dc2547bd5961"
  },
  "region_common/event/SkeletalGuardBlue.bfevfl": {
   "source": "region_common/event/SkeletalGuardBlue.bfevfl",
   "source_sha256": "556d902353daa6d0ac4ac250b6f15fda1f527628764bc8c1f7522a0571061f49",
-  "sha256": "dc4e14cb1883b8bacb04bc7c74f5c9b30dbe46fed7f964ab6b7bdff1da2c0658"
+  "sha256": "773334e7166451c8671305d75ebcc866e19e22760c221b03a041ef3344257a0c"
  },
  "region_common/event/Syrup.bfevfl": {
   "source": "region_common/event/Syrup.bfevfl",
   "source_sha256": "43b12043d274946608c29f65dc198a382c984551503353ad1ccb7b3ae95f11dd",
-  "sha256": "b74946eac622aa9fe344ea3fe6c2a7b71da8095fbabc67f11d13eefa8215e50f"
+  "sha256": "58029d404e6e8068ecd17c5ed63fa4381d6d2a77d3b81934ef7fad01208f5da0"
  },
  "region_common/event/Tarin.bfevfl": {
   "source": "region_common/event/Tarin.bfevfl",
   "source_sha256": "95b42cf2e12500108dda0d2b3a13e5438f9626b3f76dacdd9bcfc30c075abb5b",
-  "sha256": "96b40a4d6dabcce5cd3571f11f2b4bcf5a7cfaf25aeb4bb33797e75c579dfee8"
+  "sha256": "8b2f66e0d799871cdcdc53487ce92ff92b3544bed486c1327e470f466a5c67d9"
  },
  "region_common/event/Telephone.bfevfl": {
   "source": "region_common/event/Telephone.bfevfl",
   "source_sha256": "6e3164a5db53b7b2913d4284b9ed6f6becbcd6b7b2a08b38f06e216f162831ab",
-  "sha256": "30be84cafd79f77b5b0c7779a7a26395ac17c26ee133949d8f228f075c9c7436"
+  "sha256": "08f308616f058a06cdadc6642bd8b0b3c26726fca9574066cc298fd4ec3ac02f"
  },
  "region_common/event/ToolShopkeeper.bfevfl": {
   "source": "region_common/event/ToolShopkeeper.bfevfl",
   "source_sha256": "684edab84b4b48f7767c3f18f69d638b3bf2a1b15c94b8118d8d4c438cdd7423",
-  "sha256": "c05cc123a54addb2f6f6dde5a772440176d34c5c6ac5fa1d90082b37c72d4d12"
+  "sha256": "de65fd1701e748c6dd014f5a633d51ad290c3c4c68515552ce85e4a964b4bf1e"
  },
  "region_common/event/TreasureBox.bfevfl": {
   "source": "region_common/event/TreasureBox.bfevfl",
   "source_sha256": "96a6a38edcc5cb59d5a4bb8f6cb14a541ce0062ee7d959e6a15034d3ce2c2d63",
-  "sha256": "995079d727755061e0d7f1e6bc74afc4f05aff297caa98c77d561ced482be4c7"
+  "sha256": "59cbe3466cfb156610e38ae8e18ce3f17891a0af71e33eb3299b97e0729b32f2"
  },
  "region_common/event/Walrus.bfevfl": {
   "source": "region_common/event/Walrus.bfevfl",
   "source_sha256": "6831a17e32972f4f1d126eae35582c103791fb695921bb51e3848bb99d9cdb68",
-  "sha256": "f65500711c6db89b012434de6bce5c7a5f9a61827b356c30fb0e522a395e443d"
+  "sha256": "542949c8ec63b5e354168f3178d239966145e3622842a169e17d4cc1b46a0072"
  },
  "region_common/event/WindFishsEgg.bfevfl": {
   "source": "region_common/event/WindFishsEgg.bfevfl",

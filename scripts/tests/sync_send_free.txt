@@ -1,0 +1,10 @@
+# The same slot's other player collects Tarin's check while this one stands free in the house before Tarin's talk:
+# the item comes at once with its item-get. Run after newgame_file2 on players_startgear's seed.
+expect HELLO 30
+free 10
+check recv=0\s
+srv /send_location Link Mabe Village - Tarin
+logged Mabe\sVillage\s-\sTarin 15 server
+until msg:KeyWaiting 15
+check recv=1\s
+dismiss 20

@@ -1,0 +1,26 @@
+# The same slot's other player collects Tarin's check while this one is still in Marin's wake-up talk: the item waits
+# for the talk's end, then shows. The seed's starting items (players_startgear) come in the talk: the Cello keeps the
+# Moblin cave's doors closed, and the Conch Horn changes nothing at Tarin. From a fresh boot (after reset_saves.sh).
+connect 90
+tapuntil 1 screen=title when title:Deactive 30
+tapuntil c0 title:GameStart when title:WaitLR+unlocked 20
+select 1
+tapuntil 1 files:DataSelectConfirm when files:DataSelectKeyWait
+tapuntil 1 files:GameStart when files:DataSelectConfirm
+inlevel 60
+level MarinTarinHouse
+expect HELLO 30
+srv /send_location Link Mabe Village - Tarin
+logged Mabe\sVillage\s-\sTarin 15 server
+wait 4
+check recv=0\s
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 120
+check recv=1\s
+dismiss 20
+check .*cello=1
+send DBG flag BowWowEvent
+expect FLAG.BowWowEvent.1 5
+send DBG flag DoorOpen_Btl_MoriblinCave_2A
+expect FLAG.DoorOpen_Btl_MoriblinCave_2A.0 5
+wait 3
+shot sync_hearts.png

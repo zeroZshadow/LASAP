@@ -35,7 +35,7 @@ namespace {
         std::string_view cmd = f.Str();
         if (cmd.empty()) return true;
         if (cmd == "ITEM") {
-            if (!PlayerReady()) return false;
+            if (!PlayerReady() || OpeningRuns()) return false;
             // ITEM <n> <key> <count> <dungeon> [<location> <item name>|<sender>]
             // -1: another player's item, or one from no location
             std::optional<int> n = f.Num<int>();

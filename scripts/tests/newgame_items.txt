@@ -19,6 +19,9 @@ check showq=2
 dismiss 120
 level MarinTarinHouse
 check event=0 paused=0 carry=0 showq=0(\s|$)
+# Without the Full Moon Cello the talk's end opens the Moblin cave's battle doors.
+send DBG flag DoorOpen_Btl_MoriblinCave_2A
+expect FLAG.DoorOpen_Btl_MoriblinCave_2A.1 5
 # The item-gets showed the received items (the last one, Rupee20), not the placeholder.
 check shown=104(\s|$)
 # The screenshot waits for the camera to return.

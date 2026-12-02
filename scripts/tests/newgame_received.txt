@@ -1,0 +1,52 @@
+# Received items on a new save wait until Marin's wake-up talk has ended and Link is free (DESIGN.md, Start state), and
+# Tarin's talk gives his check whatever Link holds. Run like newgame_file2 (after reset_saves.sh, from a fresh boot);
+# no client: `game` sends the ITEM lines.
+connect 90
+tapuntil 1 screen=title when title:Deactive 30
+tapuntil c0 title:GameStart when title:WaitLR+unlocked 20
+select 1
+tapuntil 1 files:DataSelectConfirm when files:DataSelectKeyWait
+tapuntil 1 files:GameStart when files:DataSelectConfirm
+inlevel 60
+level MarinTarinHouse
+# During the talk the Full Moon Cello waits: the talk's flow opens the Moblin cave's doors after OpTalked.
+game ITEM 1 FullMoonCello 1 -1 -1 Full Moon Cello|Finder
+wait 4
+check recv=0\s
+# B closes Marin's lines; the Cello comes once Link is free, and its item-get after that.
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 120
+check recv=1\s
+dismiss 20
+check .*cello=1
+send DBG flag DoorOpen_Btl_MoriblinCave_2A
+expect FLAG.DoorOpen_Btl_MoriblinCave_2A.0 5
+send DBG flag BowWowEvent
+expect FLAG.BowWowEvent.1 5
+# The Conch Horn picks Tarin's banana layout and talk; until his check is given he stays at the door and gives it.
+game ITEM 2 ConchHorn 1 -1 -1 Conch Horn|Finder
+until msg:KeyWaiting 15
+check recv=2\s
+dismiss 20
+# A game over's Retry reloads the house, which places Tarin by his layout.
+guard off dead
+send DBG poke 84 0000
+until paused=1 10
+tapuntil 1 paused=0 when paused=1 20
+until free 30
+level MarinTarinHouse
+send DBG flag ShieldGet
+expect FLAG.ShieldGet.0 5
+# The door's Tarin (layout 1), not the banana one (layout 5).
+send DBG actor 6D0035005CEDEAC0
+expect OK.actor.6D0035005CEDEAC0.1 5
+send DBG actor 6D0031005CEDEAC0
+expect OK.actor.6D0031005CEDEAC0.0 5
+goto 9.4 0 6.0
+face right
+interact
+# His first talk, then the check's item-get.
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 30
+expect CHECK\s53 5
+dismiss 20
+send DBG flag ShieldGet
+expect FLAG.ShieldGet.1 5

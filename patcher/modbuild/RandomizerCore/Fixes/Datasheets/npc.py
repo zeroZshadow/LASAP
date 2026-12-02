@@ -74,6 +74,15 @@ class NpcDatasheetFixes:
             npc['eventTriggers'][1]['additionalConditions'][0] = {'category': 4, 'parameter': '3'} # Only the instance of Tarin-Ukuku should trigger the trade event
             npc['layoutConditions'][2] = {'category': 1, 'parameter': 'HoneycombDrop', 'layoutID': -1}
             npc['layoutConditions'][4] = {'category': 1, 'parameter': 'TradeStickGet', 'layoutID': 3} # Make Tarin-ukuku appear when you get the stick
+            # Until his check is given (ShieldGet), Tarin stands at the house's door (layout 1, the only Tarin with it)
+            # and talking to him plays 'talk', whatever Link holds: a Conch Horn otherwise picks the banana layout
+            # and BananaTarin, ThirdClear BedTarin1. The game takes the first trigger and layout that hold.
+            talk = copy.deepcopy(npc['eventTriggers'][4])
+            talk['additionalConditions'] = copy.deepcopy(npc['eventTriggers'][5]['additionalConditions'])
+            npc['eventTriggers'].insert(0, talk)
+            at_door = copy.deepcopy(npc['layoutConditions'][8])  # !FirstClear: layout 1
+            at_door['parameter'] = '!ShieldGet'
+            npc['layoutConditions'].insert(2, at_door)  # after the ending's and the cutscenes' Tarins
             return
 
         if npc['symbol'] == 'NpcPapahl':

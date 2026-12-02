@@ -1,0 +1,21 @@
+# Talks to Tarin for his check, then leaves the house: run with Link free in the house before Tarin's talk, the client
+# connected to a server that holds only Tarin's location as checked or nothing. Tarin's item (the seed's own) is the
+# one item the server sends, granted once (recv=1) and shown at most once.
+goto 9.4 0 6.0
+face right
+interact
+# His first talk, then the check's item-get.
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 30
+dismiss 20
+send DBG flag ShieldGet
+expect FLAG.ShieldGet.1 5
+await 15 recv=1\s
+# Nothing more to show: the item was named by Tarin's item-get, or shown before.
+wait 2
+free 5
+check recv=1\s
+goto 7.5 0 10.0
+hold 0 0 -32767 until level=Field 10
+until free 20
+poll FLAG.FirstClear.1 5 DBG flag FirstClear
+check recv=1\s

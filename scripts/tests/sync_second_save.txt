@@ -1,0 +1,29 @@
+# A second new save on the same seed (after sync_tarin_exit in file 2 and a restart): file 3 is created and started.
+# Tarin's item, which the first save's talk collected, comes as a received item once Marin's talk has ended, with its
+# item-get; the save gets its own starting items.
+connect 90
+tapuntil 1 screen=title when title:Deactive 30
+tapuntil c0 title:GameStart when title:WaitLR+unlocked 20
+select 2
+tapuntil 1 files:DataSelectFirstConfirm when files:DataSelectKeyWait 5
+tapuntil 1 files:InputNameWaitKey when files:DataSelectFirstConfirm 5
+until name:KeyWait 10
+guard name:InputName
+tapuntil 8000 entry=1 when name:KeyWait 5
+tapuntil 1 !name:KeyWait when name:KeyWait+entry=1 5
+guard off name:InputName
+inlevel 60
+level MarinTarinHouse
+expect HELLO 30
+wait 4
+check recv=0\s
+tapuntil 2 anim=item_get_lp when msg:KeyWaiting 120
+check recv=1\s
+dismiss 20
+check .*cello=1
+send DBG flag BowWowEvent
+expect FLAG.BowWowEvent.1 5
+send DBG flag DoorOpen_Btl_MoriblinCave_2A
+expect FLAG.DoorOpen_Btl_MoriblinCave_2A.0 5
+send DBG flag ShieldGet
+expect FLAG.ShieldGet.0 5

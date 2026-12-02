@@ -1,0 +1,7 @@
+name: Link
+game: Links Awakening Switch
+Links Awakening Switch:
+  start_inventory:
+    Full Moon Cello: 1
+    Conch Horn: 1
+    Heart Container: 2

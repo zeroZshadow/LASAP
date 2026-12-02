@@ -42,6 +42,7 @@ egg_seashells seashell_hunt.txt archipelago.seashell_hunt=True archipelago.seash
 egg_seashells_away seashell_hunt.txt archipelago.seashell_hunt=True archipelago.seashells_required=3 archipelago.instruments_required=0: newgame_file2 egg_seashells_away
 egg_seashells_none seashell_hunt.txt archipelago.seashell_hunt=True archipelago.seashells_required=0 archipelago.instruments_required=0: newgame_file2 egg_seashells_none
 newgame_items: newgame_items
+newgame_received: newgame_received
 save_name: save_name
 server players_server: newgame_file2 kept_items goal_ending
 companions players_server: newgame_file2 companions
@@ -54,3 +55,9 @@ deathlink players_deathlink peer: deathlink_title deathlink deathlink_events dea
 deathlink_off players_deathlink_off peer: newgame_file2 deathlink_off
 save_checks_menu: newgame_file2 save_checks_play restart save_checks_menu
 save_checks_erase: newgame_file2 save_checks_play restart save_checks_erase
+sync_second_save players_startgear client: newgame_file2 sync_tarin_exit restart sync_second_save sync_tarin_exit
+sync_opening players_startgear client: sync_send_opening sync_tarin_exit
+sync_free players_startgear client: newgame_file2 sync_send_free sync_tarin_exit
+sync_talk players_startgear client: newgame_file2 sync_send_talk
+sync_late players_startgear client: newgame_file2 sync_tarin_exit sync_send_late
+sync_marin players_startgear client: newgame_file2 sync_tarin_exit sync_marin_ocarina

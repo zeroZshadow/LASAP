@@ -113,6 +113,8 @@ namespace AP::Bridge {
     void TickStart();
     // A level jump that started from level `from` to that level: one that leaves Tarin's house sets the start flags.
     void StartJump(std::string_view from, std::string_view level);
+    // A new save's opening has not ended: received items wait for it.
+    bool OpeningRuns();
 
     // ---- Item-gets and popups (ap_itemget.cpp) ----
 

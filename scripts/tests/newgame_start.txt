@@ -27,6 +27,13 @@ expect FLAG.WalrusAwaked.0 5
 dismiss 90
 level MarinTarinHouse
 check rupees=250
+# The starting Full Moon Cello took Bow-Wow and closed the Moblin cave's battle doors; the talk's end leaves them.
+send DBG flag BowWowEvent
+expect FLAG.BowWowEvent.1 5
+send DBG flag DoorOpen_Btl_MoriblinCave_2A
+expect FLAG.DoorOpen_Btl_MoriblinCave_2A.0 5
+send DBG flag DoorOpen_Btl_MoriblinCave_1A
+expect FLAG.DoorOpen_Btl_MoriblinCave_1A.0 5
 send DBG flag FirstClear
 expect FLAG.FirstClear.0 5
 # A save past the wake-up talk (OpTalked) without APStartItems, as an older mod's start event left it, has its items:
