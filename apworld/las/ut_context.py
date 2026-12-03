@@ -18,7 +18,8 @@ from .lasr import DUNGEONS, INSTRUMENTS, WARP_LOCATORS, WARP_ZONES, door_entranc
 from .tracker import known_doors
 from .ut_map import (DOOR_STEPS, JUMP_LABELS, LOCATION_DUNGEONS, MAMBO, OVERWORLD_MAP, WARP_HOME, check_label,
                      connector_exits, door_out, door_status, drop_exits, dungeon_squares, find_route, held_warps,
-                     hidden_door_entrances, hidden_locations, route_jumps, spot_region, unentered_ends, warp_step)
+                     hidden_door_entrances, hidden_locations, route_jumps, spot_region, tracker_images_complete,
+                     unentered_ends, warp_step)
 
 TRACKER_DOORS_KEY = "tracker_doors_shown"  # Archipelago's persistent storage, under "las": TrackerMixin.show_doors
 # A pin status's colour in its tooltip (TrackerMixin.pin_text): Universal Tracker's, by its colour names
@@ -107,13 +108,15 @@ class TrackerMixin:
     def start_tracker_images(self) -> None:
         """Builds Universal Tracker's map images from the RomFS dump in the background, once per dump
         (install.tracker_images), and points las_options.ut_pack_path at them. Without a dump, a zip the client built
-        before serves; else there is no map tab."""
+        before serves if it has every image the tracker JSON names (tracker_images_complete); else there is no map
+        tab."""
         if not TRACKER_LOADED or self.tracker_images is not None or self.tracker_task is not None:
             return
         romfs = emulators.romfs_root(self.option("romfs_folder"))
         if romfs is None:
             known = Path(self.option("ut_pack_path")) if self.option("ut_pack_path") else None
-            if known and known.is_file() and known.parent == Path(Utils.cache_path("las", "tracker")):
+            if (known and known.is_file() and known.parent == Path(Utils.cache_path("las", "tracker"))
+                    and tracker_images_complete(known)):
                 self.tracker_ready(known)
             return
         self.tracker_task = asyncio.create_task(self.build_tracker_images(romfs), name="tracker images")

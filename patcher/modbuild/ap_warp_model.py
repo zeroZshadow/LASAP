@@ -427,6 +427,33 @@ def _rebuild_textures(data: bytes) -> bytearray:
 
 MATERIAL_PARAMS = {"emissive_intensity": (GLOW_INTENSITY,), "fresnel_effect_intensity": (0.0,)}
 
+# The tracker's icon (icon): the front face seen head-on, ICON_SIZE pixels across, lit from the top left through the
+# normal map (ICON_LIGHT, a unit vector in the face's tangent space), the chamfers darker, the emission map added
+ICON_SIZE = 96
+ICON_LIGHT = (-0.4, 0.5, 0.768)
+ICON_AMBIENT, ICON_DIFFUSE, ICON_CHAMFER = 0.45, 0.75, 0.7
+
+
+def icon() -> bytes:
+    """The warp items' icon in the tracker's item panel, as a PNG (ap_tracker_map.WARP_ICON)."""
+    from ap_tracker_map import png
+    face = Face(ICON_SIZE)
+    colours, slopes = albedo(face), normals(face)
+    rgba = bytearray()
+    for ty, row_points in enumerate(face.points):
+        for tx, (x, y) in enumerate(row_points):
+            out = max(x * math.cos(2 * math.pi * k / SIDES) + y * math.sin(2 * math.pi * k / SIDES)
+                      for k in range(SIDES))  # how far out, by the side it is nearest (_corners)
+            alpha = _clamp01((APOTHEM - out) / face.texel + 0.5)
+            nx, ny = slopes[ty][tx]
+            nz = math.sqrt(max(0.0, 1.0 - nx * nx - ny * ny))
+            shade = ICON_AMBIENT + ICON_DIFFUSE * max(0.0, nx * ICON_LIGHT[0] + ny * ICON_LIGHT[1] + nz * ICON_LIGHT[2])
+            if out > APOTHEM - CHAMFER:
+                shade *= ICON_CHAMFER
+            glow = face.glow(tx, ty)
+            rgba += bytes([min(255, int(colours[ty][tx][i] * shade + glow[i])) for i in range(3)] + [round(alpha * 255)])
+    return png(bytes(rgba), ICON_SIZE, ICON_SIZE)
+
 
 def build(source_path: str) -> bytes:
     """ItemWarpMedallion.bfres, from the RomFS's ItemShellRader.bfres."""

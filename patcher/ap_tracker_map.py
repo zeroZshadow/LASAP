@@ -15,6 +15,7 @@ JSON (scripts/ut_map.py) names these files and places its pins by this module's 
 - Both at half size (STEP): ASTC decodes only the texels kept (ap_astc), the slow part, spread over processes.
 - The item icons (ITEM_ICONS) at full size, from Game.arc, trimmed to what they draw (trim): Universal Tracker fits
   an icon to its cell, and the game's icons sit in margins of different sizes.
+- The warp items' icon (WARP_ICON), the mod's own medallion, which the asset build renders (patcher/assets).
 """
 import hashlib
 import os
@@ -30,7 +31,7 @@ import ap_astc
 import ap_bntx
 
 # Bump when the images change, so clients build them again
-MAP_VERSION = 6
+MAP_VERSION = 7
 UI = Path("region_common", "ui")
 LEVEL = Path("region_common", "level")
 STEP = 2  # the maps' scale: texture pixels per image pixel
@@ -72,6 +73,9 @@ ITEM_ICONS: Dict[str, Union[str, List[str]]] = {
     "key": "SmallKey_00", "nightmare-key": "BossKey_00", "stone-beak": "DgnBeak_00", "map": "DgnMap_00",
     "compass": "DgnCompass_00",
 }
+# The warp items' icon: the warp medallion's face (modbuild ap_warp_model.icon), which scripts/build_assets.py writes
+WARP_ICON = "ItemWarpMedallion"
+WARP_ICON_FILE = Path(__file__).resolve().parent / "assets" / f"{WARP_ICON}.png"
 
 
 def dungeon_image(number: int) -> str:
@@ -301,6 +305,7 @@ def build(romfs: Path, out: Path, processes: Optional[int] = None, path_entry: O
         for base in ([value] if isinstance(value, str) else value):
             if icon_image(base) not in files:
                 files[icon_image(base)] = png(*icon(icon_texture(found, base)))
+    files[icon_image(WARP_ICON)] = WARP_ICON_FILE.read_bytes()
 
     out.parent.mkdir(parents=True, exist_ok=True)
     temporary = out.with_suffix(".part")

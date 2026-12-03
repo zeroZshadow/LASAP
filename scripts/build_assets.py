@@ -2,8 +2,9 @@
 files take from the build (patcher/ap_assets.py). The mod is built from a patch with the locations the world gives
 every seed (make_test_patch.make) by LASR's mod generator with the patcher's edits (patcher/modbuild/mod.py), the
 files only this build makes (the title screen and notice look, the Archipelago model and the map icons) and the
-files the patcher makes itself (ap_assets.MADE: the ghosts' model and the chest textures). Run with .venv-lasr after
-changing what the mod's files come from, and commit the result:
+files the patcher makes itself (ap_assets.MADE: the ghosts' model and the chest textures); and the tracker's warp
+item icon (ap_tracker_map.WARP_ICON_FILE). Run with .venv-lasr after changing what the mod's files come from, and
+commit the result:
   python scripts/build_assets.py [--romfs <RomFS folder>] [--check]
 --check builds and compares with the committed assets instead of writing them.
 """
@@ -18,6 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "patcher" / "modbuild"))
 import mod  # noqa: E402  (LASR and the patcher on the path)
 import ap_assets  # noqa: E402
+import ap_tracker_map  # noqa: E402
+import ap_warp_model  # noqa: E402
 import las_ap_patch  # noqa: E402
 import make_test_patch  # noqa: E402
 from local_paths import local_path  # noqa: E402
@@ -29,7 +32,6 @@ def own_files(romfs: Path) -> Dict[str, bytes]:
     import ap_map_icons
     import ap_model
     import ap_ui
-    import ap_warp_model
     from RandomizerCore.Tools.bntx_tools import createRandomizerTitleScreenArchive
     from RandomizerCore.Tools.oead_tools import SARC
 
@@ -66,6 +68,7 @@ def main() -> int:
     args = parser.parse_args()
     args.romfs = args.romfs or local_path("romfs")
     built, data = build(args.romfs)
+    warp_icon = ap_warp_model.icon()
     if args.check:
         files = ap_assets.manifest()
         differ = sorted(path for path in set(built) | set(files)
@@ -76,9 +79,13 @@ def main() -> int:
         if data != ap_assets.data():
             print(f"differs: {ap_assets.DATA.name}")
             differ.append(ap_assets.DATA.name)
+        if not ap_tracker_map.WARP_ICON_FILE.is_file() or ap_tracker_map.WARP_ICON_FILE.read_bytes() != warp_icon:
+            print(f"differs: {ap_tracker_map.WARP_ICON_FILE.name}")
+            differ.append(ap_tracker_map.WARP_ICON_FILE.name)
         print(f"{len(built)} files, {len(differ)} differ from the committed assets")
         return 1 if differ else 0
     ap_assets.write(args.romfs, built, data)
+    ap_tracker_map.WARP_ICON_FILE.write_bytes(warp_icon)
     size = sum(ap_assets.patch_path(path).stat().st_size for path in built if path not in ap_assets.MADE)
     print(f"{len(built)} files, {size} bytes of patches")
     return 0

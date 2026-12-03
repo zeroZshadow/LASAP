@@ -116,6 +116,12 @@ class TestTrackerImages(unittest.TestCase):
         from ..lasr import INSTRUMENTS
         self.assertEqual(self.images._INSTRUMENTS, INSTRUMENTS)
 
+    def test_warp_icon(self) -> None:
+        """The warp items' icon, which the world carries as the game has none, is the one the warp medallion's
+        textures give now (scripts/build_assets.py writes it)."""
+        warp_model, = patcher_import("ap_warp_model", modbuild=True)
+        self.assertEqual(self.images.WARP_ICON_FILE.read_bytes(), warp_model.icon())
+
 
 # (block, block width, block height, RGBA) from the game's textures, RGBA by texture2ddecoder
 BLOCKS = [

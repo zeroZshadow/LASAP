@@ -7,11 +7,13 @@ import json
 import math
 import pkgutil
 import re
+import zipfile
+from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from .items import LASR_TO_ITEM
 from .lasr import (CATEGORIES, DOORS, DROP_NAMES, DUNGEON_DOORS, DUNGEON_NAMES, DUNGEON_NUMBERS, DUNGEONS, INSTRUMENTS,
-                   LOGIC, WARP_LOCATORS, WARP_MAP, WARP_ZONES, WRITTEN_LOGIC, door_entrance, door_region, drop_route,
+                   LOGIC, WARP_LOCATORS, WARP_MAP, WARP_POINTS, WARP_ZONES, WRITTEN_LOGIC, door_entrance, door_region, drop_route,
                    dungeon_of, dungeon_region, in_dungeon)
 from .locations import LOCATION_NAMES
 from .logic import FIELD_DOOR, START
@@ -99,6 +101,7 @@ ITEM_SECTIONS = (
     ("Keys", ("tail-key", "slime-key", "angler-key", "face-key", "bird-key"), 5),
     ("Trade", ("yoshi-doll", "ribbon", "dog-food", "bananas", "stick", "honeycomb", "pineapple", "hibiscus", "letter",
                "broom", "fishing-hook", "necklace", "mermaid-scale", "magnifying-lens"), 5),
+    ("Warps", tuple(WARP_POINTS), 5),  # in the game's order; Universal Tracker leaves out what the pool does not hold
 )
 # Right of the map, a section per dungeon: its small keys, nightmare key, map, compass and stone beak
 DUNGEON_SECTIONS = tuple((dungeon_label(n), (f"key-D{n}", f"nightmare-key-D{n}", f"map-D{n}", f"compass-D{n}",
@@ -368,6 +371,19 @@ def door_out(entrance: Any) -> str:
     if region is None:
         return "?"
     return region.name[:-5].replace("-", "_") if region.name.endswith("-door") else region.name
+
+
+def tracker_images_complete(path: Path) -> bool:
+    """Whether a map images zip (patcher ap_tracker_map) has every image tracker/maps.json and tracker/items.json
+    name: one an older patcher built may lack some."""
+    names = [m["img"] for m in json.loads(pkgutil.get_data(__name__, "tracker/maps.json").decode("utf-8"))]
+    for item in json.loads(pkgutil.get_data(__name__, "tracker/items.json").decode("utf-8")):
+        names += [stage["img"] for stage in item.get("stages", ())] + ([item["img"]] if "img" in item else [])
+    try:
+        with zipfile.ZipFile(path) as archive:
+            return set(names) <= set(archive.namelist())
+    except (OSError, zipfile.BadZipFile):
+        return False
 
 
 def item_layouts(sections, size) -> list:

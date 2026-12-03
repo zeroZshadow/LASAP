@@ -31,7 +31,7 @@ Run with .venv-ap: python scripts/ut_map.py [<PopTracker pack folder>]
 - zone_places.json: each logic zone's middle and each door's and warp point's spot in its level, for the lengths of
   the walks a route takes (ut_map.find_route); not Universal Tracker's.
 - items.json: the items of ut_map.ITEM_SECTIONS and DUNGEON_SECTIONS that ap_tracker_map.ITEM_ICONS has an icon for,
-  under their AP names; a progressive item has one icon per level.
+  and the warp items with ap_tracker_map.WARP_ICON, under their AP names; a progressive item has one icon per level.
 """
 import argparse
 import functools
@@ -424,7 +424,8 @@ def items_json() -> list:
     """The panel's items as UT takes them: toggle, consumable (a count), or progressive with one icon per level."""
     items = []
     for lasr in (item for _, section, _ in ITEM_SECTIONS + DUNGEON_SECTIONS for item in section):
-        icon = ap_tracker_map.ITEM_ICONS.get(re.sub(r"-D\d$", "", lasr))
+        icon = (ap_tracker_map.WARP_ICON if lasr in WARP_POINTS
+                else ap_tracker_map.ITEM_ICONS.get(re.sub(r"-D\d$", "", lasr)))
         if icon is None:
             continue
         kind = poptracker_map.ITEMS.get(lasr, (None, "toggle"))[1]

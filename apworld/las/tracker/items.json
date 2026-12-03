@@ -271,6 +271,56 @@
   "img": "images/items/TrdLens_00.png"
  },
  {
+  "name": "Warp: Ukuku Prairie",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Turtle Rock",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Tal Tal Heights",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Animal Village",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Manbo's Pond",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Dampe's Shack",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Seashell Mansion",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Eastern Tal Tal Mountains",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Martha's Bay",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
+  "name": "Warp: Western Tal Tal Mountains",
+  "type": "toggle",
+  "img": "images/items/ItemWarpMedallion.png"
+ },
+ {
   "name": "Small Key (Tail Cave)",
   "type": "consumable",
   "img": "images/items/SmallKey_00.png"

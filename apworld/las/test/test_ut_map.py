@@ -1,7 +1,9 @@
 """Universal Tracker's map tab (ut_map.py): tracker/maps.json, tracker/locations.json and tracker/items.json, which
 scripts/ut_map.py writes, name the world's maps, locations, door entrances and items."""
 import json
+import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 from worlds.AutoWorld import AutoWorldRegister
@@ -14,7 +16,8 @@ from ..lasr import (CATEGORIES, DOORS, DROP_NAMES, DUNGEONS, WARP_POINTS, WRITTE
 from ..locations import LOCATION_NAMES
 from ..ut_map import (CONNECTOR_INSIDES, DROP_ENDS, DROP_ROUTES, LOCATION_DUNGEONS, MAPS, TRACKER_WORLD, check_label,
                       connector_exits, door_pin_colour, drop_exits, dungeon_map, dungeon_squares,
-                      hidden_door_entrances, hidden_locations, map_index, unentered_ends, zone_places)
+                      hidden_door_entrances, hidden_locations, map_index, tracker_images_complete, unentered_ends,
+                      zone_places)
 
 TRACKER = Path(__file__).resolve().parent.parent / TRACKER_WORLD["map_page_folder"]
 
@@ -45,6 +48,26 @@ class TestUTMap(unittest.TestCase):
                  for item in layout["items"]}
         self.assertEqual(items, panel)
         self.assertLessEqual(items, set(AutoWorldRegister.world_types[GAME].item_name_to_id))
+
+    def test_tracker_images_complete(self) -> None:
+        """A map zip serves only with every image the tracker JSON names: not one an older patcher built without the
+        warp items' icon, nor a file that is no zip."""
+        items = load(TRACKER_WORLD["item_page_items"])
+        names = {m["img"] for m in load(TRACKER_WORLD["map_page_maps"])}
+        names |= {i["img"] for i in items if "img" in i} | {s["img"] for i in items for s in i.get("stages", ())}
+        warp_icon = "images/items/ItemWarpMedallion.png"
+        self.assertIn(warp_icon, names)
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, files, complete in (("all.zip", names, True), ("old.zip", names - {warp_icon}, False)):
+                with self.subTest(name=name):
+                    path = Path(tmp, name)
+                    with zipfile.ZipFile(path, "w") as archive:
+                        for file in sorted(files):
+                            archive.writestr(file, b"")
+                    self.assertEqual(tracker_images_complete(path), complete)
+            Path(tmp, "bad.zip").write_bytes(b"old")
+            self.assertFalse(tracker_images_complete(Path(tmp, "bad.zip")))
+            self.assertFalse(tracker_images_complete(Path(tmp, "missing.zip")))
 
     def test_every_location_has_a_pin(self) -> None:
         self.assertEqual(section_names("Locations"), set(AutoWorldRegister.world_types[GAME].location_name_to_id))
