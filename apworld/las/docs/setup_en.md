@@ -57,7 +57,7 @@ They are saved in `host.yaml` under `las_options`.
 | SD card folder | An unknown emulator, or a Ryujinx `--root-data-dir` folder (choose its `sdcard` folder) |
 | Mod folder | Mods go somewhere other than `<SD card>/atmosphere/contents/01006BB00C6F0000` (Ryujinx, Switch) or `<data folder>/load/01006BB00C6F0000/Archipelago` (yuzu-based) |
 | Patcher command | Only to run another patcher program |
-| Game address | The Switch's IP address, or `127.0.0.1` for an emulator on this computer |
+| Game address | The Switch's IP address, or `127.0.0.1` for an emulator on this computer. Without a port it uses 43384; `host:port` sets another |
 
 ## Ghosts
 

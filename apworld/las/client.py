@@ -1,5 +1,6 @@
 """PC client: bridges the Archipelago server and the game's exlaunch module (TCP line protocol, see DESIGN.md)."""
 import asyncio
+import socket
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -21,7 +22,8 @@ from .tracker import (DOORS_KEY, ENTRANCES_KEY, LEVEL_KEY, SIGN_KEY, LogicTracke
 from .ut_context import (TRACKER_LOADED, TRACKER_MIN_VERSION, UT_VERSION, ClientCommands, ClientContext,
                          TrackerMixin, tracker_version)
 
-GAME_PORT = 43384
+GAME_PORT = checklist.GAME_PORT
+UNANSWERED_TRIES = 3  # connection attempts to another device without an answer before the status says to check it
 PROTOCOL_VERSION = 2
 PING_INTERVAL = 2.0
 RESEND_INTERVAL = 3.0
@@ -158,14 +160,15 @@ class LASContext(TrackerMixin, ClientContext):
         self.patch_file = patch_file
         container = self.read_patch_file()
         self.patch_slot = container.player_name if container else ""  # slot name from the patch file
-        self.game_status = checklist.Check(checklist.INFO, "Waiting for the game to start.")
+        self.default_game_port = game_port  # the port of a game address without one
+        self.game_host, self.game_port, self.game_address_problem = "", game_port, ""
+        self.use_game_address(game_host)
+        self.game_status = self.waiting_status()
         self.patching = False  # an install runs; the Patch tab's buttons are off
         self.install_steps: List[str] = []  # what Play or an install does, and the one it is at
         self.install_step = 0
         self.last_report: Optional[checklist.Check] = None  # the last line report() wrote, for the Patch tab
         self.notice_sent = False  # the game was told the server connection state
-        self.game_host = game_host
-        self.game_port = game_port
         self.game_writer: Optional[asyncio.StreamWriter] = None
         # The game's port took the connection but the game did not answer: it serves another client
         self.game_busy = False
@@ -659,9 +662,50 @@ class LASContext(TrackerMixin, ClientContext):
         self.game_status = checklist.Check(level, text)
         self.refresh_patch_tab()
 
+    def use_game_address(self, address: str) -> None:
+        """Connects to the game at `address` (checklist.parse_game_address) from the next try; an address that is not
+        one is not tried, and the game status says what is wrong with it."""
+        parsed = checklist.parse_game_address(address)
+        self.game_address_problem = checklist.game_address_problem(address)
+        if parsed is None:
+            self.game_host, self.game_port = address.strip(), self.default_game_port
+        else:
+            self.game_host, self.game_port = parsed[0] or "127.0.0.1", parsed[1] or self.default_game_port
+
+    def waiting_status(self) -> checklist.Check:
+        if self.game_address_problem:
+            return checklist.Check(checklist.ERROR, self.game_address_problem)
+        where = "" if self.game_host in checklist.LOCAL_HOSTS else f" at {self.game_host}"
+        return checklist.Check(checklist.INFO, f"Waiting for the game{where} to start.")
+
+    def connect_failed_status(self, error: BaseException, busy: bool, failures: int) -> checklist.Check:
+        """The game status after a failed connection attempt, the `failures`th in a row."""
+        host = self.game_host
+        if busy:
+            return checklist.Check(checklist.TODO, BUSY_STATUS)
+        if isinstance(error, socket.gaierror):
+            return checklist.Check(checklist.ERROR, f"No device is found at the game address {host}. Check it under "
+                                                    f"Advanced settings.")
+        # refused: the device answered without the game; another device's timeout can also be a wrong address
+        unanswered = not isinstance(error, ConnectionRefusedError) and host not in checklist.LOCAL_HOSTS
+        if unanswered and failures >= UNANSWERED_TRIES:
+            return checklist.Check(checklist.TODO, f"No answer from {host}. Start the game on the Switch. If it runs, "
+                                                   f"check the Switch's IP address (on the Switch: System Settings, "
+                                                   f"Internet, Connection Status) and that the Switch and this "
+                                                   f"computer are on the same network.")
+        return self.waiting_status()
+
     async def game_loop(self) -> None:
         failures = 0
         while not self.exit_event.is_set():
+            if self.game_address_problem:  # nothing to try until the address is fixed
+                failures = 0
+                waiting = self.waiting_status()
+                if self.game_status != waiting:
+                    self.set_game_status(waiting.level, waiting.text)
+                self.game_probed.set()
+                await asyncio.sleep(1)
+                continue
             writer = None
             try:
                 reader, writer = await asyncio.wait_for(
@@ -669,17 +713,14 @@ class LASContext(TrackerMixin, ClientContext):
                 ghost_relay.set_nodelay(writer)  # GHOST lines go out as written, not held back for an ACK
                 # the game says HELLO right away; while it serves another client, it takes no new one
                 first = await asyncio.wait_for(reader.readline(), timeout=HELLO_TIMEOUT)
-            except (OSError, asyncio.TimeoutError):
-                busy = writer is not None
+            except (OSError, asyncio.TimeoutError) as error:
+                self.game_busy = writer is not None
                 if writer is not None:
                     writer.close()
                 failures += 1
-                if busy != self.game_busy or (failures % 5 == 1 and self.game_status.level != checklist.INFO):
-                    self.game_busy = busy
-                    if busy:
-                        self.set_game_status(checklist.TODO, BUSY_STATUS)
-                    else:
-                        self.set_game_status(checklist.INFO, "Waiting for the game to start.")
+                status = self.connect_failed_status(error, self.game_busy, failures)
+                if status != self.game_status:
+                    self.set_game_status(status.level, status.text)
                 self.game_probed.set()
                 await asyncio.sleep(2)
                 continue
@@ -710,7 +751,8 @@ class LASContext(TrackerMixin, ClientContext):
                 self.ghosts.on_game_lost()
                 writer.close()
                 logger.info("Lost connection to the game; retrying.")
-                self.set_game_status(checklist.INFO, "Waiting for the game to start.")
+                waiting = self.waiting_status()
+                self.set_game_status(waiting.level, waiting.text)
 
     async def ping_loop(self, writer: asyncio.StreamWriter) -> None:
         loop = asyncio.get_event_loop()
@@ -743,7 +785,9 @@ class LASContext(TrackerMixin, ClientContext):
                 self.set_option(folder, "", detect=False)
         self.store(key, type(getattr(LASWorld.settings, key))(value))
         if key == "game_host":
-            self.game_host = value or "127.0.0.1"
+            self.use_game_address(value)
+            if self.game_writer is None:  # the game loop tries the new address within seconds; say so now
+                self.game_status = self.waiting_status()
         if key == "platform" and value == checklist.EMULATOR and self.option("game_host") != "127.0.0.1":
             self.set_option("game_host", "127.0.0.1")  # the game runs on this computer, not on the Switch
         if key in ("emulator", "platform") and detect:
@@ -1076,8 +1120,9 @@ def launch(*launch_args: str) -> None:
     parser = get_base_parser(description="Link's Awakening (Switch) Archipelago client.")
     parser.add_argument("--name", default=None, help="Slot name to connect as.")
     parser.add_argument("--game-host", default=None,
-                        help="Address of the Switch or emulator running the game (default: las_options.game_host).")
-    parser.add_argument("--game-port", type=int, default=GAME_PORT)
+                        help="Address of the Switch or emulator running the game, host or host:port (default: "
+                             "las_options.game_host).")
+    parser.add_argument("--game-port", type=int, default=GAME_PORT, help="The game's port when the address has none.")
     parser.add_argument("--ghost-relay", default=None, help="Ghost relay [password@]host:port or [password@]wss://host "
                                                               "(default: las_options.ghost_relay).")
     parser.add_argument("--ghost-secret", default=None,

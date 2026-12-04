@@ -217,6 +217,11 @@ def short_path(path: str) -> str:
     return Path(path).name or path
 
 
+def address_text(host: str, port: int) -> str:
+    """host:port, as the game address field takes it."""
+    return f"[{host}]:{port}" if ":" in host else f"{host}:{port}"
+
+
 class PatchPanel(ScrollView):
     def __init__(self, ctx: "LASContext", **kwargs):
         super().__init__(do_scroll_x=False, **kwargs)
@@ -332,7 +337,8 @@ class PatchPanel(ScrollView):
 
     def field(self, key: str, width: Optional[float] = None) -> ConnectBarTextInput:
         f = ConnectBarTextInput(text=self.value(key))
-        if key == "game_host" and self.shown and self.shown["platform"] == SWITCH and f.text in checklist.LOCAL_HOSTS:
+        if key == "game_host" and self.shown and self.shown["platform"] == SWITCH and \
+                (checklist.parse_game_address(f.text) or ("x", None))[0] in checklist.LOCAL_HOSTS:
             f.text = ""
         if width is not None:
             f.size_hint_x, f.width = None, dp(width)
@@ -421,6 +427,13 @@ class PatchPanel(ScrollView):
         k = self.colors
         text = label(check.text, size, k.status[check.level] if check.level == ERROR else k.text)
         return row(self.status_icon(check.level), text, spacing=10)
+
+    def address_problem(self, box: MDBoxLayout, address: str, size: float = 14) -> None:
+        """Fills `box` with what is wrong with a game address; empties it for a valid one."""
+        box.clear_widgets()
+        problem = checklist.game_address_problem(address)
+        if problem:
+            box.add_widget(self.status_line(checklist.Check(ERROR, problem), size))
 
     def checkbox(self, text: str, active: bool, action: Callable[[bool], None], height: float = 40) -> MDBoxLayout:
         box = MDCheckbox(size_hint=(None, None), size=(dp(32), dp(32)), active=active, pos_hint={"center_y": 0.5})
@@ -562,13 +575,20 @@ class PatchPanel(ScrollView):
             card.add_widget(self.status_line(c["sd_card_folder"]))
         host = self.field("game_host", width=180)
         card.add_widget(row(caption("Switch's IP address", 160, k.text), host, fill(), height=32))
+        problem = column(spacing=0)
+        card.add_widget(problem)
         card.add_widget(label("Such as 192.168.1.42. On the Switch: System Settings, Internet, Connection Status. "
                               "The Switch and this computer must be on the same network.", 13, k.muted))
         card_done = c["sd_card_folder"].level == OK or m["sd_card_out"]
         next_button = self.next_button(m["done"][3])
-        # the address counts as typed, before the field commits it when it loses focus
-        host.bind(text=lambda w, text: setattr(next_button, "disabled",
-                                               not card_done or text.strip() in checklist.LOCAL_HOSTS))
+
+        def typed(text: str) -> None:
+            """The address counts as typed, before the field commits it when it loses focus."""
+            parsed = checklist.parse_game_address(text)
+            next_button.disabled = not card_done or parsed is None or parsed[0] in checklist.LOCAL_HOSTS
+            self.address_problem(problem, text)
+        host.bind(text=lambda w, text: typed(text))
+        typed(host.text)
         card.add_widget(row(fill(), next_button))
 
     def file_row(self, level: str, title: str, text: str, color: Any, buttons: List[Widget],
@@ -692,7 +712,12 @@ class PatchPanel(ScrollView):
                 card.add_widget(self.status_line(checklist.Check(
                     INFO, f"Play opens {name}: start Link's Awakening from its game list.")))
             card.add_widget(self.status_line(m["server_status"]))
-            card.add_widget(self.status_line(m["game_status"]))
+            if c["game_host"].level == ERROR:
+                problem = column(spacing=0)
+                self.address_problem(problem, m["options"]["game_host"])
+                card.add_widget(problem)
+            else:
+                card.add_widget(self.status_line(m["game_status"]))
         if m["report"] is not None and not (m["patching"] and m["report"].level == INFO):
             card.add_widget(self.status_line(m["report"]))
         if c["patcher_command"].level != OK:
@@ -827,7 +852,7 @@ class PatchPanel(ScrollView):
             "sd_card_folder": str(target.sd_card) if target else "",
             "mod_folder": str(target.mods) if target else "",
             "patcher_command": m["options"]["patcher_command"] or "Built-in patcher in las.apworld",
-            "game_host": f"{self.ctx.game_host}, port {self.ctx.game_port}",
+            "game_host": "" if self.ctx.game_address_problem else address_text(self.ctx.game_host, self.ctx.game_port),
         }
         exe = m["options"]["emulator"] if m["platform"] == EMULATOR else ""
         name = emulators.emulator(exe).name if exe else ""
@@ -846,7 +871,12 @@ class PatchPanel(ScrollView):
                 used.add_widget(button("Open", lambda f=folder: Utils.open_file(str(f if f.is_dir() else f.parent)),
                                        "text"))
             setting.add_widget(used)
-            setting.add_widget(label(help_text, 12, k.muted, one_line=True, padding=(dp(150), 0, 0, 0)))
+            if key == "game_host" and checklist.game_address_problem(m["options"][key]):
+                problem = column(spacing=0, padding=(dp(150), 0, 0, 0))
+                self.address_problem(problem, m["options"][key], 12)
+                setting.add_widget(problem)
+            else:
+                setting.add_widget(label(help_text, 12, k.muted, one_line=True, padding=(dp(150), 0, 0, 0)))
             box.add_widget(setting)
         if m["other_program"]:
             box.add_widget(label(OTHER_PROGRAM, 13, k.muted))

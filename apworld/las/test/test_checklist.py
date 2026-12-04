@@ -138,3 +138,42 @@ class TestChecklist(unittest.TestCase):
             self.assertTrue(result.steps_done()[3])
             self.assertFalse(result.ready)
             self.assertIn("nxdumptool", checklist.check("", {"platform": "switch"}).checks["romfs_folder"].text)
+
+            # an address that is not one: an error that blocks the install and the setup step
+            result = checklist.check("", dict(options, game_host="192.168.1.123, port 43384"))
+            self.assertEqual(result.checks["game_host"].level, checklist.ERROR)
+            self.assertIn("192.168.1.123, port 43384", result.checks["game_host"].text)
+            self.assertFalse(result.steps_done()[3])
+            result = checklist.check("", dict(options, game_host="192.168.1.42:43384"))
+            self.assertEqual(result.checks["game_host"].level, checklist.OK)
+            result = checklist.check("", dict(options, game_host="127.0.0.1:43384"))
+            self.assertEqual(result.checks["game_host"].level, checklist.TODO)
+
+    def test_game_address_on_an_emulator(self) -> None:
+        """An emulator's setup does not ask for the address, but one that is not an address keeps it from being ready."""
+        options = {"platform": "emulator", "game_host": "127.0.0.1"}
+        self.assertEqual(checklist.check("", options).checks["game_host"].level, checklist.OK)
+        result = checklist.check("", dict(options, game_host="localhost, port 43384"))
+        self.assertEqual(result.checks["game_host"].level, checklist.ERROR)
+        self.assertIn("game_host", result.required)
+        self.assertNotIn("game_host", result.where)
+
+    def test_parse_game_address(self) -> None:
+        parse = checklist.parse_game_address
+        self.assertEqual(parse(""), ("", None))
+        self.assertEqual(parse(" 192.168.1.42 "), ("192.168.1.42", None))
+        self.assertEqual(parse('"192.168.1.42"'), ("192.168.1.42", None))
+        self.assertEqual(parse("192.168.1.42:43384"), ("192.168.1.42", 43384))
+        self.assertEqual(parse("switch.local:5000"), ("switch.local", 5000))
+        self.assertEqual(parse("localhost"), ("localhost", None))
+        self.assertEqual(parse("::1"), ("::1", None))
+        self.assertEqual(parse("[fe80::1]:43384"), ("fe80::1", 43384))
+        self.assertEqual(parse("[::1]"), ("::1", None))
+        for bad in ("192.168.1.123, port 43384", "192.168.1.123 43384", "192.168.1", "999.1.1.1", "192.168.1.42:",
+                    "192.168.1.42:0", "192.168.1.42:65536", "192.168.1.42:port", ":43384", "http://192.168.1.42",
+                    "[192.168.1.42]", "[::1]x", "-switch.local", "my switch"):
+            self.assertIsNone(parse(bad), bad)
+
+    def test_game_address_problem(self) -> None:
+        self.assertEqual(checklist.game_address_problem("192.168.1.42:43384"), "")
+        self.assertIn("192.168.1.42", checklist.game_address_problem("192.168.1.123, port 43384"))

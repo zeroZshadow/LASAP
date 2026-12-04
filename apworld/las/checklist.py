@@ -1,4 +1,6 @@
 """What the Patch tab shows next to each setting, and whether everything is ready to install."""
+import ipaddress
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -10,6 +12,8 @@ from .install import (CHANGED, CURRENT, NONE, OTHER_SEED, builtin_patcher_availa
 OK, TODO, ERROR, INFO = "ok", "todo", "error", "info"
 EMULATOR, SWITCH = "emulator", "switch"
 LOCAL_HOSTS = ("", "127.0.0.1", "localhost", "::1")
+GAME_PORT = 43384  # the port the game's module listens on (las-ap-exl ap_patcher.hpp PORT)
+HOSTNAME_LABEL = re.compile(r"(?!-)[A-Za-z0-9-]{1,63}(?<!-)")
 SWITCH_ROMFS_STEPS = ("On the Switch, dump Link's Awakening's RomFS (version 1.0.0, no update) with a dump tool such as "
                       "nxdumptool.",
                       "Copy the dumped folder to this computer.",
@@ -41,8 +45,10 @@ class Checklist:
 
     @property
     def required(self) -> Tuple[str, ...]:
-        """The settings an install needs, in the order the Patch tab's setup asks for them."""
-        return ("patch_file",) + self.where + ("romfs_folder", "patcher_command")
+        """The settings an install needs, in the order the Patch tab's setup asks for them; then the game address,
+        which only a Switch's setup asks for."""
+        address = () if "game_host" in self.where else ("game_host",)
+        return ("patch_file",) + self.where + ("romfs_folder", "patcher_command") + address
 
     def steps_done(self) -> Dict[int, bool]:
         """Which of the Patch tab's four setup steps are complete. A Switch's SD card that is out of this computer does
@@ -65,6 +71,50 @@ class Checklist:
         return ""
 
 
+def valid_host(host: str) -> bool:
+    """An IP address or a hostname."""
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        pass
+    labels = host.rstrip(".").split(".")
+    # all-numeric last label: an IPv4 address that is not one, such as 192.168.1
+    return len(host) <= 253 and all(HOSTNAME_LABEL.fullmatch(part) for part in labels) and not labels[-1].isdigit()
+
+
+def parse_game_address(text: str) -> Optional[Tuple[str, Optional[int]]]:
+    """The host and port of a game address (host, host:port, [IPv6]:port or a bare IPv6 address), the port None when
+    the address has none; None for anything else. An empty address is ("", None)."""
+    text = text.strip().strip('"').strip()
+    port_text: Optional[str] = None
+    if text.startswith("["):
+        host, sep, rest = text[1:].partition("]")
+        if not sep or rest and not rest.startswith(":"):
+            return None
+        port_text = rest[1:] if rest else None
+        if ":" not in host:
+            return None
+    elif text.count(":") == 1:
+        host, port_text = text.split(":")
+    else:
+        host = text  # no port, or a bare IPv6 address
+    if port_text is not None and not (port_text.isdigit() and 0 < int(port_text) < 65536):
+        return None
+    if host and not valid_host(host):
+        return None
+    if not host and port_text is not None:
+        return None
+    return host, int(port_text) if port_text is not None else None
+
+
+def game_address_problem(text: str) -> str:
+    """Why a game address does not work, as one sentence; "" for a valid or empty one."""
+    if parse_game_address(text) is not None:
+        return ""
+    return f'"{text.strip()}" is not an IP address. Enter only the address, such as 192.168.1.42.'
+
+
 def platform_of(options: Dict[str, str]) -> str:
     """The platform setting; when it is empty, the one the other settings imply (an emulator, or an SD card with the
     address of a game on another device), else ""."""
@@ -73,7 +123,8 @@ def platform_of(options: Dict[str, str]) -> str:
         return platform
     if options.get("emulator"):
         return EMULATOR
-    if options.get("sd_card_folder") and options.get("game_host", "").strip() not in LOCAL_HOSTS:
+    parsed = parse_game_address(options.get("game_host", ""))
+    if options.get("sd_card_folder") and (parsed is None or parsed[0] not in LOCAL_HOSTS):
         return SWITCH
     return ""
 
@@ -119,7 +170,13 @@ def check(patch_file: str, options: Dict[str, str], settings: Optional[Dict[str,
     # emulator and where the mod goes
     sd_card = options.get("sd_card_folder", "")
     result.target = emulators.target(exe, sd_card, options.get("mod_folder", ""))
-    host = options.get("game_host", "").strip()
+    address = options.get("game_host", "")
+    parsed = parse_game_address(address)
+    host = parsed[0] if parsed else ""
+    if parsed is None:
+        checks["game_host"] = Check(ERROR, game_address_problem(address))
+    elif platform != SWITCH:
+        checks["game_host"] = Check(OK, "")
     if platform == SWITCH:
         checks["emulator"] = Check(INFO, "")
         if not sd_card:
@@ -133,11 +190,13 @@ def check(patch_file: str, options: Dict[str, str], settings: Optional[Dict[str,
                                                    "Switch with Atmosphère.")
         else:
             checks["sd_card_folder"] = Check(OK, f"The mod goes to {result.target.mods}")  # type: ignore[union-attr]
-        if host in LOCAL_HOSTS:
+        if parsed is None:
+            pass  # the error above
+        elif host in LOCAL_HOSTS:
             checks["game_host"] = Check(TODO, "Enter the Switch's IP address: on the Switch, System Settings, "
                                               "Internet, Connection Status.")
         else:
-            checks["game_host"] = Check(OK, f"The client connects to the game at {host}.")
+            checks["game_host"] = Check(OK, f"The client connects to the game at {address.strip()}.")
     elif not exe and not sd_card:
         checks["emulator"] = Check(TODO, "Choose your emulator's program: Ryujinx, or Eden, Citron or another "
                                          "yuzu-based emulator.")

@@ -282,6 +282,49 @@ class TestGameConnection(unittest.TestCase):
         with mock.patch.object(client, "HELLO_TIMEOUT", 0.2):
             asyncio.run(run())
 
+    def test_game_address(self) -> None:
+        """The game address may carry a port; one that is not an address is not tried, and the status says why."""
+        from .. import checklist
+        from ..client import LASContext
+
+        async def run() -> None:
+            ctx = LASContext(None, None, "192.168.1.42:5000", 43384)
+            self.assertEqual((ctx.game_host, ctx.game_port), ("192.168.1.42", 5000))
+            ctx.use_game_address("[::1]")
+            self.assertEqual((ctx.game_host, ctx.game_port), ("::1", 43384))
+            ctx.use_game_address("")
+            self.assertEqual((ctx.game_host, ctx.game_port), ("127.0.0.1", 43384))
+            self.assertEqual(ctx.waiting_status().text, "Waiting for the game to start.")
+
+            ctx.use_game_address("192.168.1.123, port 43384")
+            with mock.patch("asyncio.open_connection", side_effect=AssertionError("tried the address")):
+                loop = asyncio.create_task(ctx.game_loop())
+                await asyncio.wait_for(ctx.game_probed.wait(), 1)
+                ctx.exit_event.set()
+                loop.cancel()
+            self.assertEqual(ctx.game_status.level, checklist.ERROR)
+            self.assertIn("192.168.1.123, port 43384", ctx.game_status.text)
+        asyncio.run(run())
+
+    def test_connect_failed_status(self) -> None:
+        """A failed connection says whether the address names no device, the game does not answer at another device's
+        address (after a few tries), or the game has not started yet."""
+        from .. import checklist
+        from ..client import UNANSWERED_TRIES, LASContext
+
+        async def run() -> None:
+            ctx = LASContext(None, None, "192.168.1.42", 43384)
+            status = ctx.connect_failed_status
+            self.assertEqual(status(socket.gaierror(11001, "getaddrinfo failed"), False, 1).level, checklist.ERROR)
+            self.assertEqual(status(asyncio.TimeoutError(), False, 1).text,
+                             "Waiting for the game at 192.168.1.42 to start.")
+            self.assertIn("No answer from 192.168.1.42", status(asyncio.TimeoutError(), False, UNANSWERED_TRIES).text)
+            self.assertIn("No answer", status(OSError(10065, "unreachable"), False, UNANSWERED_TRIES).text)
+            self.assertEqual(status(ConnectionRefusedError(), False, 10).level, checklist.INFO)
+            ctx.use_game_address("127.0.0.1")
+            self.assertEqual(status(asyncio.TimeoutError(), False, 10).text, "Waiting for the game to start.")
+        asyncio.run(run())
+
 
 class TestBadGameLines(unittest.TestCase):
     def test_bad_lines_are_skipped(self) -> None:
