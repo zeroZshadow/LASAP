@@ -53,7 +53,7 @@ def dungeon_region(dungeon: str) -> str:
     return SPEC["dungeons"][dungeon]
 
 
-_DUNGEON_ZONE = re.compile(r"D\d\.")  # a dungeon level's zones: D1.a (logic-studio/game.yml, zone_prefixes)
+_DUNGEON_ZONE = re.compile(r"D\d\.")  # a dungeon level's zones: D1.a (logic-studio/game.yml, level_aliases)
 
 
 def in_dungeon(region: str) -> bool:

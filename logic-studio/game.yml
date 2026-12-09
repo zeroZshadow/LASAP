@@ -15,13 +15,18 @@ simulator_hidden_options:  # switches for the generator, not logic: left out of 
    map-tracker, miscellaneous, movement-speed, nice-bombs, nice-hookshot, nice-magic-rod, randomize-enemies, randomize-enemy-sizes,
    randomize-environments, randomize-text, seashell-hunt, seashells, seashells-important, shop, shuffled-dungeons, song-cutscenes,
    trade-important, trade-quest, trendy-game]
+simulator_groups:  # the Simulator's item groups after Items: an item goes to the first that matches
+  - {title: Keys, items: ["key-D*", "nightmare-key*", "*-key"], open: true}
+  - {title: Instruments and songs, items: ["song-*", ocarina, full-moon-cello, conch-horn, sea-lilys-bell, surf-harp, wind-marimba, coral-triangle, evening-calm-organ, thunder-drum]}
+  - {title: Trade, items: [bananas, broom, dog-food, fishing-hook, hibiscus, honeycomb, letter, magnifying-lens, mermaid-scale, necklace, pineapple, ribbon, stick, yoshi-doll]}
+  - {title: Stone beaks, items: ["stone-beak-*"]}
+simulator_option_needs: {stealing-needs-sword: can-steal}  # the world's one setting behind these two
 tests: tools/world_tests.py  # lists and runs the world's tests the Tests panel shows
 locks:  # door marks that are locks: the item that opens them and whether opening one spends it
-  K: {item: "key-{scope}", spent: true}
-  L: {item: "key-{scope}", spent: true}
-  N: {item: "nightmare-key-{scope}", spent: false}
-lock_scopes: {Lv01TailCave: D1, Lv02BottleGrotto: D2, Lv03KeyCavern: D3, Lv04AnglersTunnel: D4, Lv05CatfishsMaw: D5, Lv06FaceShrine: D6, Lv07EagleTower: D7, Lv08TurtleRock: D8, Lv10ClothesDungeon: D0}
-zone_prefixes: {Lv01TailCave: D1, Lv02BottleGrotto: D2, Lv03KeyCavern: D3, Lv04AnglersTunnel: D4, Lv05CatfishsMaw: D5, Lv06FaceShrine: D6, Lv07EagleTower: D7, Lv08TurtleRock: D8, Lv10ClothesDungeon: D0}  # what a zone painted new is named from: D1-a; other levels use their own zone name
+  K: {item: "key-{level}", spent: true}
+  L: {item: "key-{level}", spent: true}
+  N: {item: "nightmare-key-{level}", spent: false}
+level_aliases: {Lv01TailCave: D1, Lv02BottleGrotto: D2, Lv03KeyCavern: D3, Lv04AnglersTunnel: D4, Lv05CatfishsMaw: D5, Lv06FaceShrine: D6, Lv07EagleTower: D7, Lv08TurtleRock: D8, Lv10ClothesDungeon: D0}  # a level's short name: its zones painted new (D1.a) and {level} in a lock's item (key-D1)
 door_marks:  # what the route form of a door mark that is no lock starts from: its rule, and the way it passes when it passes one way only
   B: {rule: bombs}
   "↑": {one_way: north}
