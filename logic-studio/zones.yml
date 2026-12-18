@@ -1582,7 +1582,8 @@ paint:
   Lv08TurtleRock_08G:
     D8.2d-f: all
   Lv08TurtleRock_08H:
-    D8.aa: 0=7-8 1=4-8 2-3=3-8 4=3-5 5=1-5 6=1-2
+    D8.aa: 0=7-8 1=4-8 2-3=3-8 4-5=3-5
+    D8.u: 5-6=1-2
   Lv10ClothesDungeon_04B:
     D0.o: 1-2=1-8 3-4=1-9 5-6=1-8 7=4-5
   Lv10ClothesDungeon_04C:

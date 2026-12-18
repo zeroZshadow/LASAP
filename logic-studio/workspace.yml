@@ -2586,6 +2586,10 @@ field.rapids-south-east:
     ancient-ruins: kill-zol-green & kill-armos
 D8.i:
   type: region
+D8.u:
+  type: region
+  connections:
+    D8.aa: break-pot
 break-bush:
   type: interaction
   condition-basic: sword | powders | bracelet | bombs | rod | boomerang
